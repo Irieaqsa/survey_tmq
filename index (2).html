@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Reader’s Compass — Long After the Bridge | The Midnight Quill</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg-elevated: #121a2d;
+    --bg-soft: #172138;
+    --border: rgba(217, 207, 190, 0.16);
+    --border-strong: rgba(201, 162, 91, 0.48);
+    --text: #f4f0e6;
+    --text-muted: #c2b8a3;
+    --text-subtle: #978f7f;
+    --gold: #c9a25b;
+    --gold-hover: #ddb975;
+    --gold-soft: rgba(201, 162, 91, 0.14);
+    --paper: #f4f0e6;
+    --paper-ink: #1e1c18;
+    --paper-muted: #5a5448;
+    --paper-border: #d6ccb9;
+    --danger: #d97c72;
+    --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, serif;
+    --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+
+  /* Subtle top progress header */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--serif);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .brand-mark {
+    width: 8px;
+    height: 8px;
+    transform: rotate(45deg);
+    background: var(--gold);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .step-indicator {
+    font-size: 0.78rem;
+    color: var(--text-subtle);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+  .progress-track {
+    height: 2px;
+    background: rgba(244, 240, 230, 0.08);
+    width: 100%;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--gold);
+    width: 0%;
+    transition: width 0.25s ease;
+  }
+
+  /* Main layout */
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 40px 20px 64px;
+  }
+
+  .eyebrow {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+    margin-bottom: 12px;
+    font-weight: 500;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(1.9rem, 5vw, 2.75rem);
+    line-height: 1.18;
+    margin: 0 0 14px;
+    color: var(--text);
+    letter-spacing: -0.01em;
+  }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: clamp(1.45rem, 3.6vw, 1.9rem);
+    line-height: 1.25;
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+  h3 {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 1.15rem;
+    margin: 0 0 8px;
+    color: var(--text);
+  }
+  .subtitle {
+    font-size: 1.02rem;
+    color: var(--text-muted);
+    margin: 0 0 28px;
+    max-width: 60ch;
+  }
+  .rule {
+    width: 48px;
+    height: 1px;
+    background: var(--gold);
+    margin: 24px 0;
+  }
+
+  /* Cards */
+  .panel {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 26px 24px;
+    margin-bottom: 24px;
+  }
+  @media (min-width: 640px) {
+    .panel { padding: 30px 32px; }
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 16px;
+    margin: 22px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+  .meta-item span {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text-subtle);
+    margin-bottom: 3px;
+  }
+  .meta-item strong {
+    font-weight: 500;
+    font-size: 0.92rem;
+    color: var(--text);
+  }
+
+  /* Distinct literary manuscript reading card */
+  .extract-card {
+    background: var(--paper);
+    color: var(--paper-ink);
+    border: 1px solid var(--paper-border);
+    border-top: 3px solid var(--gold);
+    border-radius: 4px;
+    padding: 28px 26px 30px;
+    margin: 22px 0 30px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+  @media (min-width: 640px) {
+    .extract-card { padding: 34px 40px 36px; }
+  }
+  .extract-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--paper-border);
+  }
+  .extract-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: #87692e;
+    font-weight: 600;
+  }
+  .extract-title {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--paper-ink);
+    margin: 4px 0 0;
+  }
+  .extract-context {
+    font-size: 0.88rem;
+    font-style: italic;
+    color: var(--paper-muted);
+    margin: 0 0 18px;
+    line-height: 1.55;
+  }
+  .extract-body {
+    font-family: var(--serif);
+    font-size: 1.07rem;
+    line-height: 1.82;
+    color: var(--paper-ink);
+  }
+  .extract-body p {
+    margin: 0 0 13px;
+  }
+  .extract-body p:last-child { margin-bottom: 0; }
+  .extract-foot {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--paper-border);
+    font-size: 0.74rem;
+    color: var(--paper-muted);
+    letter-spacing: 0.04em;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  /* Premise card */
+  .premise-card {
+    background: var(--bg-soft);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 6px 6px 0;
+    padding: 24px 26px;
+    margin: 20px 0 28px;
+    font-family: var(--serif);
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--text);
+  }
+  .premise-card p { margin: 0 0 12px; }
+  .premise-card p:last-child { margin-bottom: 0; }
+
+  /* Form controls */
+  .question-block {
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .question-block:last-of-type {
+    border-bottom: none;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+  }
+  .q-label {
+    display: block;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.48;
+  }
+  .q-hint {
+    font-size: 0.82rem;
+    color: var(--text-subtle);
+    margin: 0 0 12px;
+  }
+  .req-dot {
+    color: var(--gold);
+    margin-left: 4px;
+    font-size: 0.85em;
+  }
+
+  /* Option pills / rows */
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 10px;
+  }
+  .option-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.015);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+    min-height: 46px;
+    font-size: 0.94rem;
+    color: var(--text);
+  }
+  .option-row:hover {
+    border-color: rgba(201, 162, 91, 0.45);
+    background: rgba(201, 162, 91, 0.05);
+  }
+  .option-row.selected {
+    border-color: var(--gold);
+    background: var(--gold-soft);
+  }
+  .option-row input {
+    margin-top: 4px;
+    accent-color: var(--gold);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  /* Likert 1-5 scale */
+  .likert-wrap { margin-top: 12px; }
+  .likert-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .likert-btn {
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--text);
+    border-radius: 5px;
+    min-height: 52px;
+    padding: 8px 4px;
+    cursor: pointer;
+    font-family: var(--sans);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .likert-btn:hover {
+    border-color: rgba(201, 162, 91, 0.5);
+    background: rgba(201, 162, 91, 0.06);
+  }
+  .likert-btn.selected {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: #0b1120;
+    font-weight: 600;
+  }
+  .likert-num {
+    font-size: 1.02rem;
+    font-weight: 500;
+  }
+  .likert-anchors {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.76rem;
+    color: var(--text-subtle);
+    margin-top: 7px;
+    gap: 10px;
+  }
+
+  /* Inputs & textareas */
+  textarea, input[type="email"], input[type="text"], select {
+    width: 100%;
+    background: rgba(8, 13, 25, 0.75);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 0.94rem;
+    padding: 12px 14px;
+    line-height: 1.5;
+    transition: border-color 0.15s ease;
+  }
+  textarea { min-height: 92px; resize: vertical; }
+  textarea:focus, input:focus, select:focus {
+    outline: none;
+    border-color: var(--gold);
+  }
+  .other-input { margin-top: 8px; }
+
+  /* Buttons */
+  .nav-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .btn {
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 12px 24px;
+    font-size: 0.9rem;
+    font-family: var(--sans);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    min-height: 46px;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: #0b1120;
+  }
+  .btn-primary:hover { background: var(--gold-hover); }
+  .btn-secondary {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text-muted);
+  }
+  .btn-secondary:hover {
+    border-color: var(--text-muted);
+    color: var(--text);
+  }
+  .btn-sm {
+    padding: 8px 14px;
+    min-height: 36px;
+    font-size: 0.82rem;
+  }
+
+  .error-banner {
+    background: rgba(217, 124, 114, 0.12);
+    border: 1px solid rgba(217, 124, 114, 0.45);
+    color: #f3b5ae;
+    border-radius: 5px;
+    padding: 12px 14px;
+    font-size: 0.88rem;
+    margin-top: 16px;
+    display: none;
+  }
+  .error-banner.visible { display: block; }
+
+  .toast {
+    position: fixed;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1b2640;
+    border: 1px solid var(--gold);
+    color: var(--text);
+    padding: 10px 18px;
+    border-radius: 5px;
+    font-size: 0.88rem;
+    z-index: 90;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    display: none;
+  }
+  .toast.show { display: block; }
+
+  /* Group badges */
+  .badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    color: var(--gold);
+    background: var(--gold-soft);
+  }
+
+  /* Summary / analytics tables */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin: 18px 0 24px;
+  }
+  .stat-box {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 16px;
+  }
+  .stat-box .num {
+    font-family: var(--serif);
+    font-size: 1.7rem;
+    color: var(--gold);
+    line-height: 1.1;
+  }
+  .stat-box .lbl {
+    font-size: 0.76rem;
+    color: var(--text-subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 6px;
+  }
+  .bar-row {
+    margin-bottom: 12px;
+  }
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.86rem;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  .bar-track {
+    height: 8px;
+    background: rgba(244, 240, 230, 0.08);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 4px;
+  }
+  .table-wrap { overflow-x: auto; margin-top: 14px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    color: var(--text-subtle);
+    font-weight: 500;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Confirm box inline */
+  .inline-confirm {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(217, 124, 114, 0.45);
+    border-radius: 5px;
+    background: rgba(217, 124, 114, 0.08);
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.86rem;
+  }
+  .inline-confirm.show { display: flex; }
+
+  /* Footer */
+  footer {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 20px 44px;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem;
+    color: var(--text-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+  }
+  footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(194, 184, 163, 0.35);
+  }
+  footer a:hover { color: var(--gold); border-color: var(--gold); }
+  .link-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    cursor: pointer;
+    border-bottom: 1px solid rgba(194, 184, 163, 0.35);
+    font-family: var(--sans);
+  }
+  .link-btn:hover { color: var(--gold); border-color: var(--gold); }
+
+  .hidden { display: none !important; }
+  .notice-note {
+    font-size: 0.84rem;
+    color: var(--text-muted);
+    background: rgba(201, 162, 91, 0.08);
+    border: 1px solid rgba(201, 162, 91, 0.28);
+    border-radius: 5px;
+    padding: 12px 15px;
+    margin-top: 16px;
+  }
+  .sep-email-box {
+    background: var(--bg-soft);
+    border: 1px dashed rgba(201, 162, 91, 0.35);
+    border-radius: 5px;
+    padding: 18px 20px;
+    margin-top: 18px;
+  }
+  .pill-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 14px 0 18px;
+  }
+  .pill-tab {
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .pill-tab.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #0b1120;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>The Midnight Quill</span>
+    </div>
+    <div class="step-indicator" id="stepIndicator">Public Literary Study</div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</header>
+
+<main class="container" id="app"></main>
+
+<footer>
+  <div>
+    <strong>The Midnight Quill</strong> &middot;
+    <a href="https://the-midnight-quill.onrender.com" target="_blank" rel="noopener noreferrer">Website</a> &middot;
+    <a href="mailto:the.midnight.quil@gmail.com">the.midnight.quil@gmail.com</a> &middot;
+    @the_midnight_quilll
+  </div>
+  <div>
+    <button type="button" class="link-btn" id="toggleResearcherBtn">Researcher View</button>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const EXTRACTS = [{"id": "s1", "label": "Extract I", "title": "An Encounter Under the Bridge", "category": "Opening & Narrative Hook", "context": "From the opening evening. Eight-year-old Ishani and her mother, Suchitra, pause near a city bridge after delivering Christmas cakes and notice an elderly man listening to cricket commentary on a radio.", "paragraphs": ["The guy slowed down the volume of the radio. “A guy under the bridge gets disturbed 24/7. This innocent angel is no trouble,” he said, smiling toward Ishani.", "Ishani put her hand forward for a handshake.", "“My hand has touched too many secrets, but it’s filthy right now and not worthy to put dust on your hand,” he said, and smiled toward Suchitra.", "Awestruck by his confidence and way of talking, Suchitra asked him, “You speak so nicely, and your choice of words isn’t bad either; you seem a man of class. How come you are on the street?”", "“My son sold everything and went to Australia, leaving me on the street, and I have no strength to work in my seventies; I can just use my knowledge to teach some stupid men barking,” he said, pointing toward the radio and referring to the commentators.", "“By the way, what’s your name?” Suchitra asked."], "wordCount": 153, "sourceRef": "The Day Before (opening chapter, P39–P44)"}, {"id": "s2", "label": "Extract II", "title": "Promises and Silence", "category": "Emotional Dialogue", "context": "Twenty years later, Ishani attends a first therapy session with Dr. Meera Banerjee.", "paragraphs": ["“Why did you come?”", "“I edited an email. I had written, ‘I promise.’ I don’t make promises, for efficiency reasons.”", "“What happens when you break one?”", "“Customer dissatisfaction.”", "Dr. Meera leaned into the light. “Try again. Remember, I am old, not dumb.”", "“…Complaints.”", "“Again. At least try to fool me for once.”", "The tube light died. In the dark, Ishani’s voice came out small. “Someone goes cold.”", "The light came back. Dr. Meera had not moved. She did not say it’s okay. She did not say it wasn’t your fault. She only waited, and it was the worst and the kindest thing anyone had done.", "“Which year did you stop?”", "“2006.”", "It came out before she could put a range on it. Not “around 2006.” Just the year, small and hard, like a stone she had kept in her mouth.", "“How old were you back then?”", "“Eight.”", "Dr. Meera closed her eyes for a moment. “Eight. And how long have you been serving the sentence?”"], "wordCount": 165, "sourceRef": "Session One (P242–P256)"}, {"id": "s3", "label": "Extract III", "title": "Eighty-Seven Percent", "category": "Humour & Conversational Writing", "context": "At Pronto, a small courier startup, Ishani drafts a delivery update email while her friend Fizza reads over her shoulder.", "paragraphs": ["Fizza, eating Ishani’s biscuits, read off the screen. “’Your mixer grinder is just 87 percent likely to reach you by Thursday.’ Ishu! Is this a delivery or a pregnancy test?”", "“It’s accurate—and actually more of giving adequate hope in ratio to reality,” Ishani said.", "“The poor man just wants to make chutney. He does not want the ISRO launch code.”", "“Eighty-seven is a very, very strong number.”", "“Eighty-seven is what you got in Sanskrit and cried for two days. Actually, sixty-seven is a strong number.” Fizza started laughing while Ishani looked shocked, thinking of something.", "“What? I don’t get it. How is sixty-seven a strong number while eighty-seven isn’t?”", "“Uff, you know nothing. Get off that chair and spend some time on social media, for God’s sake.”", "“By the way, I cried for just one day.”", "“Two. I was there, I brought the momos, I ate the momos—it was a very hard time for me,” Fizza said, laughing with a smirky face."], "wordCount": 162, "sourceRef": "Promise and Maybe (P150–P158)"}, {"id": "s4", "label": "Extract IV", "title": "The Back Stairs", "category": "Friendship & Interpersonal Relationships", "context": "Late afternoon on the office back stairs. Fizza is upset after an interaction outside; a newer colleague, Pihu, walks down the stairs.", "paragraphs": ["The back stairs smelled of wet cardboard. Fizza sat with a dead phone in her lap and cried without making any sound. Somebody came down the stairs singing very badly.", "“Oh,” Pihu said, stopping her song. “Should I go?”", "“Yes.”", "“Okay.” She sat down two steps above, took out her charger, and held it out without even looking. “Your phone is dead.”", "“How do you know?”", "“You are crying at a black screen. Either the phone is dead, or you are very lost. You don’t seem like someone who has lost their brain, so yeah, my hunch was on a dead phone.”", "Fizza took the charger. Pihu did not ask who, what, or why. She ate her chips and after some time kept the packet on the step between them. Ten minutes. Fifteen. The phone woke up.", "“Want to see a goat who screams like my landlord?” Pihu asked.", "“No.”", "She saw it. Then she saw it again. Then both of them were laughing so much on the stairs that the watchman came to check."], "wordCount": 175, "sourceRef": "The Borrowed Charger (P568–P577)"}, {"id": "s5", "label": "Extract V", "title": "The Shopkeeper and the Blue Bridge", "category": "Reflective & Literary Prose", "context": "Dr. Meera speaks to Ishani about memory before Ishani revisits the bridge years later.", "paragraphs": ["“Memory is a bad shopkeeper, a stingy one,” Dr. Meera said. “It keeps what cuts and throws away what could have covered the wound—like a host for Alzheimer’s disease. You remember one morning. Was there anyone else in it?”", "December 20.", "The bridge was still there. It had been painted blue, which did not suit it. Where the tea stall used to be, there was a mobile phone shop playing loud songs. Ishani stood there holding her bag with both hands. Her legs were talking to her yet again, and she did not let them."], "wordCount": 95, "sourceRef": "The Missing Half (P340–P342)"}];
+const STORAGE_RESPONSES_KEY = 'tmq_latb_responses_v1';
+const STORAGE_SUBSCRIBERS_KEY = 'tmq_latb_subscribers_v1';
+
+// Paste your deployed Google Apps Script Web App URL (ending in /exec) below
+// to send every submission directly to your free Google Sheet database.
+const BACKEND_ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbynVSbqv-9_nSOhJLRnlpGpDZdW0tjhhgDCd0BjwAFTIyB89lwn7VcF6s8IF9z72pgy/exec';
+
+const SURVEY_CONFIG = {
+  studyTitle: 'The Reader’s Compass',
+  workTitle: 'Long After the Bridge',
+  author: 'Imran Ali',
+  format: 'Literary Novelette',
+  estimatedTime: '8–10 minutes'
+};
+
+// In-memory store backed safely by localStorage where permitted
+let storedResponses = [];
+let storedSubscribers = [];
+try {
+  const r = localStorage.getItem(STORAGE_RESPONSES_KEY);
+  if (r) storedResponses = JSON.parse(r);
+  const s = localStorage.getItem(STORAGE_SUBSCRIBERS_KEY);
+  if (s) storedSubscribers = JSON.parse(s);
+} catch (err) {
+  storedResponses = [];
+  storedSubscribers = [];
+}
+
+function persistStores() {
+  try {
+    localStorage.setItem(STORAGE_RESPONSES_KEY, JSON.stringify(storedResponses));
+    localStorage.setItem(STORAGE_SUBSCRIBERS_KEY, JSON.stringify(storedSubscribers));
+  } catch (err) {
+    // Fallback silently to in-memory storage inside restricted frames
+  }
+}
+
+async function sendToBackend(payload) {
+  if (!BACKEND_ENDPOINT_URL || !BACKEND_ENDPOINT_URL.startsWith('https://')) {
+    return { status: 'unconfigured' };
+  }
+  try {
+    const res = await fetch(BACKEND_ENDPOINT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) return { status: 'offline' };
+    const data = await res.json().catch(() => ({ ok: true }));
+    return data && data.ok === false ? { status: 'offline' } : { status: 'synced' };
+  } catch (err) {
+    return { status: 'offline' };
+  }
+}
+
+// Survey step keys
+const STEPS = [
+  { key: 'welcome', label: 'Introduction' },
+  { key: 'screening', label: 'Prior Familiarity' },
+  { key: 'secA', label: 'Section A · Reader Background' },
+  { key: 'secB', label: 'Section B · First Impression of the Premise' },
+  { key: 'ext0', label: 'Section C · Extract I of V' },
+  { key: 'ext1', label: 'Section C · Extract II of V' },
+  { key: 'ext2', label: 'Section C · Extract III of V' },
+  { key: 'ext3', label: 'Section C · Extract IV of V' },
+  { key: 'ext4', label: 'Section C · Extract V of V' },
+  { key: 'secD', label: 'Section D · Comparing the Extracts' },
+  { key: 'secE', label: 'Section E · Overall Literary Impression' },
+  { key: 'secF', label: 'Section F · Reading Intention' },
+  { key: 'secG', label: 'Section G · Final Thoughts' },
+  { key: 'done', label: 'Submitted' }
+];
+
+let state = {
+  stepIndex: 0,
+  mode: 'survey', // 'survey' | 'groupC' | 'researcher'
+  researchFilter: 'AB', // 'AB' | 'A' | 'B' | 'C'
+  group: null,
+  startedAt: null,
+  answers: {},
+  optEmail: '',
+  groupCNote: '',
+  lastSubmissionId: null,
+  syncStatus: '', // '' | 'sending' | 'synced' | 'offline' | 'unconfigured'
+  error: ''
+};
+
+function resetSurvey() {
+  state = {
+    stepIndex: 0,
+    mode: 'survey',
+    researchFilter: state.researchFilter,
+    group: null,
+    startedAt: null,
+    answers: {},
+    optEmail: '',
+    groupCNote: '',
+    lastSubmissionId: null,
+    syncStatus: '',
+    error: ''
+  };
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function classifyGroup(familiarity) {
+  if (
+    familiarity === 'I had never heard of it.' ||
+    familiarity === 'I had heard about it but had not read anything.'
+  ) return 'A';
+  if (
+    familiarity === 'I had seen its premise or synopsis.' ||
+    familiarity === 'I had read a short excerpt.' ||
+    familiarity === 'I had read one or more chapters.'
+  ) return 'B';
+  if (familiarity === 'I have read the complete novelette.') return 'C';
+  return null;
+}
+
+function esc(str) {
+  return String(str == null ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getVal(key, fallback) {
+  return state.answers[key] !== undefined ? state.answers[key] : fallback;
+}
+
+function setAnswer(key, val) {
+  state.answers[key] = val;
+  state.error = '';
+}
+
+function toggleMulti(key, val, maxItems) {
+  const arr = Array.isArray(state.answers[key]) ? [...state.answers[key]] : [];
+  const idx = arr.indexOf(val);
+  if (idx >= 0) {
+    arr.splice(idx, 1);
+  } else {
+    if (maxItems && arr.length >= maxItems) {
+      showToast('Select up to ' + maxItems + ' options.');
+      return;
+    }
+    arr.push(val);
+  }
+  state.answers[key] = arr;
+  state.error = '';
+  render();
+}
+
+function renderRadioGroup(name, options, required, hint) {
+  const current = getVal(name, '');
+  let html = '';
+  if (hint) html += `<p class="q-hint">${esc(hint)}</p>`;
+  html += `<div class="options-list">`;
+  options.forEach(opt => {
+    const sel = current === opt ? 'selected' : '';
+    html += `<label class="option-row ${sel}">
+      <input type="radio" name="${esc(name)}" value="${esc(opt)}" ${current === opt ? 'checked' : ''} data-action="radio" data-key="${esc(name)}">
+      <span>${esc(opt)}</span>
+    </label>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderCheckboxGroup(name, options, maxItems, hint) {
+  const current = Array.isArray(getVal(name, [])) ? getVal(name, []) : [];
+  let html = '';
+  if (hint) html += `<p class="q-hint">${esc(hint)}</p>`;
+  html += `<div class="options-list">`;
+  options.forEach(opt => {
+    const checked = current.includes(opt);
+    html += `<label class="option-row ${checked ? 'selected' : ''}">
+      <input type="checkbox" value="${esc(opt)}" ${checked ? 'checked' : ''} data-action="check" data-key="${esc(name)}" data-max="${maxItems || 0}">
+      <span>${esc(opt)}</span>
+    </label>`;
+  });
+  html += `</div>`;
+  return html;
+}
+
+function renderLikert(name, lowLabel, highLabel) {
+  const current = Number(getVal(name, 0));
+  let btns = '';
+  for (let i = 1; i <= 5; i++) {
+    btns += `<button type="button" class="likert-btn ${current === i ? 'selected' : ''}" data-action="likert" data-key="${esc(name)}" data-val="${i}" aria-pressed="${current === i}">
+      <span class="likert-num">${i}</span>
+    </button>`;
+  }
+  return `<div class="likert-wrap">
+    <div class="likert-grid">${btns}</div>
+    <div class="likert-anchors"><span>1 — ${esc(lowLabel)}</span><span>5 — ${esc(highLabel)}</span></div>
+  </div>`;
+}
+
+function renderTextarea(name, placeholder) {
+  const val = getVal(name, '');
+  return `<textarea data-action="text" data-key="${esc(name)}" placeholder="${esc(placeholder || 'Optional — share any brief thoughts...')}">${esc(val)}</textarea>`;
+}
+
+function renderExtractCard(ext) {
+  const paras = ext.paragraphs.map(p => `<p>${esc(p)}</p>`).join('');
+  return `<article class="extract-card" aria-label="${esc(ext.label)}: ${esc(ext.title)}">
+    <div class="extract-header">
+      <div>
+        <div class="extract-label">${esc(ext.label)} &middot; ${esc(ext.category)}</div>
+        <h3 class="extract-title">${esc(ext.title)}</h3>
+      </div>
+    </div>
+    <p class="extract-context">${esc(ext.context)}</p>
+    <div class="extract-body">${paras}</div>
+    <div class="extract-foot">
+      <span>Excerpt from <em>Long After the Bridge</em> by Imran Ali</span>
+      <span>${ext.wordCount} words &middot; Unedited manuscript text</span>
+    </div>
+  </article>`;
+}
+
+function renderNav(showBack, nextText) {
+  return `<div class="error-banner ${state.error ? 'visible' : ''}" id="errorBanner">${esc(state.error)}</div>
+  <div class="nav-bar">
+    ${showBack ? `<button type="button" class="btn btn-secondary" data-action="back">&larr; Back</button>` : `<span></span>`}
+    <button type="button" class="btn btn-primary" data-action="next">${esc(nextText || 'Continue →')}</button>
+  </div>`;
+}
+
+function updateHeader() {
+  const ind = document.getElementById('stepIndicator');
+  const fill = document.getElementById('progressFill');
+  const toggleBtn = document.getElementById('toggleResearcherBtn');
+  if (state.mode === 'researcher') {
+    ind.textContent = 'Researcher View · Analytics & Export';
+    fill.style.width = '100%';
+    toggleBtn.textContent = 'Return to Survey';
+    return;
+  }
+  toggleBtn.textContent = 'Researcher View';
+  if (state.mode === 'groupC') {
+    ind.textContent = 'Completed Reader Path';
+    fill.style.width = '100%';
+    return;
+  }
+  const s = STEPS[state.stepIndex];
+  ind.textContent = s.label;
+  const pct = Math.round((state.stepIndex / (STEPS.length - 1)) * 100);
+  fill.style.width = pct + '%';
+}
+
+function render() {
+  updateHeader();
+  const app = document.getElementById('app');
+
+  if (state.mode === 'researcher') {
+    app.innerHTML = renderResearcherView();
+    bindEvents();
+    return;
+  }
+  if (state.mode === 'groupC') {
+    app.innerHTML = renderGroupCView();
+    bindEvents();
+    return;
+  }
+
+  const key = STEPS[state.stepIndex].key;
+  if (key === 'welcome') app.innerHTML = renderWelcome();
+  else if (key === 'screening') app.innerHTML = renderScreening();
+  else if (key === 'secA') app.innerHTML = renderSecA();
+  else if (key === 'secB') app.innerHTML = renderSecB();
+  else if (key.startsWith('ext')) {
+    const idx = Number(key.replace('ext', ''));
+    app.innerHTML = renderExtractStep(idx);
+  }
+  else if (key === 'secD') app.innerHTML = renderSecD();
+  else if (key === 'secE') app.innerHTML = renderSecE();
+  else if (key === 'secF') app.innerHTML = renderSecF();
+  else if (key === 'secG') app.innerHTML = renderSecG();
+  else if (key === 'done') app.innerHTML = renderDone();
+
+  bindEvents();
+}
+
+function renderWelcome() {
+  return `<section class="panel" style="padding:36px 32px;">
+    <div class="eyebrow">A Public Literary Response Study &middot; The Midnight Quill</div>
+    <h1>The Reader’s Compass</h1>
+    <p class="subtitle">An independent audience-interest and reading-response study exploring selected writing from <em>Long After the Bridge</em>, a literary novelette by Imran Ali.</p>
+    <p style="color:var(--text-muted);font-size:0.96rem;">
+      You will read a brief, spoiler-free premise followed by five short extracts directly from the manuscript—spanning the opening, dialogue, humour, understated friendship, and reflective prose. Honest, critical, neutral, and appreciative responses are equally valuable.
+    </p>
+    <div class="notice-note">
+      <strong>Anonymity &amp; Content Note:</strong> No name, phone number, email address, or personal identifier is required. All research responses are recorded anonymously. Selected extracts have been curated to avoid spoilers and graphic content, though the complete novelette contains mature psychological themes.
+    </div>
+    <div class="meta-grid">
+      <div class="meta-item"><span>Organisation</span><strong>The Midnight Quill</strong></div>
+      <div class="meta-item"><span>Format</span><strong>5 short extracts + brief items</strong></div>
+      <div class="meta-item"><span>Estimated time</span><strong>8–10 minutes</strong></div>
+      <div class="meta-item"><span>Privacy</span><strong>Anonymous by default</strong></div>
+    </div>
+    <div class="nav-bar" style="border-top:none;margin-top:26px;padding-top:6px;">
+      <span style="font-size:0.8rem;color:var(--text-subtle);">Target audience: readers unfamiliar with the full novelette</span>
+      <button type="button" class="btn btn-primary" data-action="start">Begin the Study &rarr;</button>
+    </div>
+  </section>`;
+}
+
+function renderScreening() {
+  return `<section class="panel">
+    <div class="eyebrow">Eligibility &amp; Exposure Check</div>
+    <h2>Before we begin</h2>
+    <p class="subtitle">To keep prior exposure from distorting the study, please let us know your current familiarity with the manuscript.</p>
+    <div class="question-block">
+      <label class="q-label">Before participating, how familiar were you with <em>Long After the Bridge</em>?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('familiarity', [
+        'I had never heard of it.',
+        'I had heard about it but had not read anything.',
+        'I had seen its premise or synopsis.',
+        'I had read a short excerpt.',
+        'I had read one or more chapters.',
+        'I have read the complete novelette.'
+      ], true, 'Select the single option that best describes your familiarity before opening this page.')}
+    </div>
+    ${renderNav(true, 'Continue →')}
+  </section>`;
+}
+
+function renderGroupCView() {
+  return `<section class="panel">
+    <div class="eyebrow">Group C &middot; Completed Reader</div>
+    <h2>Thank you for reading <em>Long After the Bridge</em></h2>
+    <p class="subtitle">Because this study measures how new and partially exposed readers respond to selected extracts without knowing the full story, completed readers are separated from the primary public-opinion analysis.</p>
+    <div class="question-block">
+      <label class="q-label">Optional: If you would like to leave a brief, separate note for The Midnight Quill about your reading experience, you may share it here.</label>
+      <p class="q-hint">Stored separately as Group C feedback and excluded from the primary Groups A &amp; B analysis.</p>
+      <textarea id="groupCNoteInput" placeholder="Optional separate thoughts...">${esc(state.groupCNote)}</textarea>
+    </div>
+    <div class="nav-bar">
+      <button type="button" class="btn btn-secondary" data-action="backFromC">&larr; Change Selection</button>
+      <button type="button" class="btn btn-primary" data-action="submitGroupC">Record Separate Note &amp; Finish</button>
+    </div>
+  </section>`;
+}
+
+function renderSecA() {
+  return `<section class="panel">
+    <div class="eyebrow">Section A &middot; Reader Background <span class="badge" style="margin-left:8px;">Group ${esc(state.group)}</span></div>
+    <h2>About your reading habits</h2>
+    <p class="subtitle">Five brief questions to help understand the perspectives behind responses.</p>
+
+    <div class="question-block">
+      <label class="q-label">1. How often do you read fiction?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('a_freq', [
+        'Daily or almost daily',
+        'A few times a week',
+        'Once or twice a month',
+        'A few times a year',
+        'Rarely or almost never'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">2. Which literary formats do you prefer?<span class="req-dot">*</span></label>
+      ${renderCheckboxGroup('a_formats', [
+        'Novels',
+        'Novelettes or novellas',
+        'Short stories',
+        'Essays or creative non-fiction',
+        'Poetry',
+        'Audiobooks'
+      ], 0, 'Select all that apply.')}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">3. Which genres do you enjoy most?<span class="req-dot">*</span></label>
+      ${renderCheckboxGroup('a_genres', [
+        'Literary fiction',
+        'Psychological drama',
+        'Contemporary / slice-of-life',
+        'Family or domestic fiction',
+        'Mystery or thriller',
+        'Romance',
+        'Speculative / sci-fi / fantasy',
+        'I rarely read fiction'
+      ], 0, 'Select all that apply.')}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">4. What usually attracts you most to a book?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('a_attract', [
+        'The premise or central question',
+        'The writing style and prose voice',
+        'Character depth and relationships',
+        'Emotional resonance',
+        'Plot momentum and suspense',
+        'Recommendations from others'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">5. Which writing style do you generally prefer?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('a_style_pref', [
+        'Direct, clear, and unadorned',
+        'Conversational and dialogue-driven',
+        'Descriptive and atmospheric',
+        'Reflective, lyrical, or metaphorical',
+        'I enjoy different styles depending on the story'
+      ])}
+    </div>
+
+    ${renderNav(true, 'Continue to Premise →')}
+  </section>`;
+}
+
+function renderSecB() {
+  return `<section class="panel">
+    <div class="eyebrow">Section B &middot; First Impression</div>
+    <h2>The Premise</h2>
+    <p class="subtitle">Please read this spoiler-free description before sharing your initial reaction.</p>
+
+    <div class="premise-card">
+      <p>On a cold winter evening, eight-year-old Ishani and her mother pass an elderly man living beneath a city bridge. A small, ordinary promise is made in the fog—one that becomes quietly woven into the years that follow.</p>
+      <p>Two decades later, Ishani works at a hectic Kolkata startup, surrounded by eccentric colleagues, unspoken friendships, and dry everyday humour—yet she avoids making promises altogether. Moving between childhood memory and adulthood, <em>Long After the Bridge</em> explores grief, responsibility, guilt, forgiveness, and the small ways people try to keep going.</p>
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">1. What is your immediate reaction to this premise?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('b_reaction', [
+        'Very interested',
+        'Somewhat interested',
+        'Neutral / undecided',
+        'Not particularly interested',
+        'Not interested at all'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">2. Which part of the premise attracts your attention most?</label>
+      ${renderRadioGroup('b_attract_part', [
+        'The childhood promise and its long shadow',
+        'The contrast between everyday workplace humour and private grief',
+        'The Kolkata setting and winter atmosphere',
+        'The psychological focus on guilt and avoidance',
+        'None of these stood out to me'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">3. What, if anything, makes you curious about the story?</label>
+      ${renderTextarea('b_curiosity', 'Optional — briefly note what made you curious, or what felt uncompelling.')}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">4. Does a story moving between childhood and adulthood interest you?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('b_timeline', [
+        'Yes, I generally enjoy dual-timeline stories',
+        'Sometimes, depending on how it is handled',
+        'No strong preference',
+        'Usually not',
+        'No, I prefer a single timeline'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">5. Would you normally read a story exploring the long-term effects of childhood experiences?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('b_theme_fit', [
+        'Yes, definitely',
+        'Probably yes',
+        'Unsure / depends on mood',
+        'Probably not',
+        'No, I generally avoid emotionally heavy themes'
+      ])}
+    </div>
+
+    ${renderNav(true, 'Read Extract I →')}
+  </section>`;
+}
+
+function renderExtractStep(idx) {
+  const ext = EXTRACTS[idx];
+  const prefix = ext.id;
+  let specificQs = '';
+
+  if (idx === 0) {
+    specificQs = `
+      <div class="question-block">
+        <label class="q-label">1. How engaging did you find this opening passage?<span class="req-dot">*</span></label>
+        ${renderLikert(prefix + '_q1', 'Not engaging at all', 'Very engaging')}
+      </div>
+      <div class="question-block">
+        <label class="q-label">2. Does this passage make you curious about these characters?<span class="req-dot">*</span></label>
+        ${renderRadioGroup(prefix + '_q2', [
+          'Yes, very curious',
+          'Somewhat curious',
+          'Neutral',
+          'Not very curious',
+          'Not curious at all'
+        ])}
+      </div>
+      <div class="question-block">
+        <label class="q-label">3. How did the setting and atmosphere come across to you?<span class="req-dot">*</span></label>
+        ${renderRadioGroup(prefix + '_q3', [
+          'Vivid and engaging',
+          'Clear and pleasant',
+          'Ordinary / neutral',
+          'Slightly flat or unclear',
+          'Did not work for me'
+        ])}
+      </div>
+      <div class="question-block">
+        <label class="q-label">4. Based on this extract alone, would you want to read what happens next?<span class="req-dot">*</span></label>
+        ${renderLikert(prefix + '_q4', 'Definitely not', 'Definitely yes')}
+      </div>
+    `;
+  } else if (idx === 1) {
+    specificQs = `
+      <div class="question-block">
+        <label class="q-label">1. What was your overall reaction to this passage?<span class="req-dot">*</span></label>
+        ${renderLikert(prefix + '_q1', 'Strongly disliked', 'Strongly liked')}
+      </div>
+      <div class="question-block">
+        <label class="q-label">2. Did this conversation feel believable?<span class="req-dot">*</span></label>
+        ${renderRadioGroup(prefix + '_q2', [
+          'Very believable',
+          'Mostly believable',
+          'Neutral / mixed',
+          'Somewhat artificial',
+          'Unbelievable'
+        ])}
+      </div>
+      <div class="question-block">
+        <label class="q-label">3. How effectively did the dialogue communicate emotion?<span class="req-dot">*</span></label>
+        ${renderRadioGroup(prefix + '_q3', [
+          'Strongly and with restraint',
+          'Fairly well',
+          'Neutral / modest effect',
+          'Felt somewhat overstated or constructed',
+          'Did not register emotionally'
+        ])}
+      </div>
+      <div class="question-block">
+        <label class="q-label">4. Did this exchange hold your attention through to the final line?<span class="req-dot">*</span></label>
+        ${renderLikert(prefix + '_q4', 'Lost my attention', 'Held it closely')}
+      </div>
+    `;
+  } else if (idx === 2) {
+    specificQs = `
+      <div class="question-block">
+        <label class="q-label">1. What was your overall reaction to this passage?<span class="req-dot">*</span></label>
+        ${renderLikert(prefix + '_q1', 'Strongly disliked', 'Strongly liked')}
+      </div>
+      <div class="question-block">
+        <label class="q-label">2. Did you find the exchange funny or amusing?<span class="req-dot">*</span></label>
+        ${renderRadioGroup(prefix + '_q2', [
+          'Yes, genuinely funny',
+          'Lightly amusing / made me smile',
+          'Neutral — neither funny nor unfunny',
+          'Tried too hard / fell a bit flat',
+          'Did not find it funny at all'
+        ])}
+      </div>
+      <div class="question-block">
+        <label class="q-label">3. Did the humour feel natural to the characters?<span class="req-dot">*</span></label>
+        ${renderRadioGroup(prefix + '_q3', [
+          'Very natural',
+          'Mostly natural',
+          'Neutral / unsure',
+          'Slightly forced',
+          'Very forced'
+        ])}
+      </div>
+      <div class="question-block">
+        <label class="q-label">4. Did this passage make you more interested in these characters’ personalities?<span class="req-dot">*</span></label>
+        ${renderLikert(prefix + '_q4', 'Less interested', 'Much more interested')}
+      </div>
+    `;
+  } else if (idx === 3) {
+    specificQs = `
+      <div class="question-block">
+        <label class="q-label">1. What was your overall reaction to this passage?<span class="req-dot">*</span></label>
+        ${renderLikert(prefix + '_q1', 'Strongly disliked', 'Strongly liked')}
+      </div>
+      <div class="question-block">
+        <label class="q-label">2. Did the interaction between these two characters feel convincing?<span class="req-dot">*</span></label>
+        ${renderRadioGroup(prefix + '_q2', [
+          'Very convincing',
+          'Mostly convincing',
+          'Neutral / mixed',
+          'Somewhat unconvincing',
+          'Unconvincing'
+        ])}
+      </div>
+      <div class="question-block">
+        <label class="q-label">3. Did the passage create a sense of connection between them?<span class="req-dot">*</span></label>
+        ${renderRadioGroup(prefix + '_q3', [
+          'Yes, clearly',
+          'To some extent',
+          'Neutral',
+          'Not really',
+          'Not at all'
+        ])}
+      </div>
+      <div class="question-block">
+        <label class="q-label">4. Would you like to know more about these two characters?<span class="req-dot">*</span></label>
+        ${renderLikert(prefix + '_q4', 'Definitely not', 'Definitely yes')}
+      </div>
+    `;
+  } else {
+    specificQs = `
+      <div class="question-block">
+        <label class="q-label">1. What was your overall reaction to this passage?<span class="req-dot">*</span></label>
+        ${renderLikert(prefix + '_q1', 'Strongly disliked', 'Strongly liked')}
+      </div>
+      <div class="question-block">
+        <label class="q-label">2. How did you respond to the imagery and metaphor?<span class="req-dot">*</span></label>
+        ${renderRadioGroup(prefix + '_q2', [
+          'Appreciated it strongly',
+          'Found it effective',
+          'Neutral',
+          'Found it slightly overwrought or distracting',
+          'Did not appreciate it'
+        ])}
+      </div>
+      <div class="question-block">
+        <label class="q-label">3. How easy was the language to follow?<span class="req-dot">*</span></label>
+        ${renderRadioGroup(prefix + '_q3', [
+          'Very clear and easy to follow',
+          'Mostly easy to follow',
+          'Neutral',
+          'Slightly dense or awkward',
+          'Difficult to follow'
+        ])}
+      </div>
+      <div class="question-block">
+        <label class="q-label">4. Would you enjoy reading a longer work written in this style?<span class="req-dot">*</span></label>
+        ${renderLikert(prefix + '_q4', 'Definitely not', 'Definitely yes')}
+      </div>
+    `;
+  }
+
+  const nextLabel = idx < 4 ? `Read ${EXTRACTS[idx + 1].label} →` : 'Compare the Extracts →';
+
+  return `<section class="panel">
+    <div class="eyebrow">Section C &middot; Actual Writing &middot; ${esc(ext.label)} of V</div>
+    <h2>${esc(ext.title)}</h2>
+    <p class="subtitle" style="margin-bottom:10px;">Read the passage below at your own pace, then respond honestly.</p>
+    ${renderExtractCard(ext)}
+    ${specificQs}
+    <div class="question-block">
+      <label class="q-label">5. What did you particularly like or dislike about this passage?</label>
+      ${renderTextarea(prefix + '_note', 'Optional — any phrase, tone, detail, or friction you noticed.')}
+    </div>
+    ${renderNav(true, nextLabel)}
+  </section>`;
+}
+
+function renderSecD() {
+  const extOpts = EXTRACTS.map(e => `${e.label} — ${e.title}`);
+  return `<section class="panel">
+    <div class="eyebrow">Section D &middot; Comparing the Extracts</div>
+    <h2>Across all five passages</h2>
+    <p class="subtitle">Now that you have read all five extracts, let us compare what worked best and what connected least.</p>
+
+    <div class="question-block">
+      <label class="q-label">1. Which passage did you enjoy most?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('d_most_enjoyed', extOpts)}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">2. Which passage was least engaging?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('d_least_engaging', [...extOpts, 'None — they felt similarly engaging'])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">3. Which passage made you most curious about the complete story?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('d_most_curious', [...extOpts, 'None made me especially curious'])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">4. Which aspect of the writing appealed to you most?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('d_appeal_aspect', [
+        'Dialogue',
+        'Emotional depth',
+        'Humour',
+        'Descriptive prose',
+        'Character interactions',
+        'Psychological introspection',
+        'Narrative atmosphere',
+        'None particularly appealed to me'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">5. Did the extracts make you more interested in the novelette than the premise alone?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('d_shift', [
+        'Much more interested',
+        'Slightly more interested',
+        'About the same',
+        'Slightly less interested',
+        'Much less interested'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">6. Briefly, why did those choices stand out?</label>
+      ${renderTextarea('d_note', 'Optional — share what shifted your interest up or down.')}
+    </div>
+
+    ${renderNav(true, 'Continue to Overall Impression →')}
+  </section>`;
+}
+
+function renderSecE() {
+  return `<section class="panel">
+    <div class="eyebrow">Section E &middot; Overall Literary Impression</div>
+    <h2>Voice, craft, and readability</h2>
+    <p class="subtitle">Please judge only from the five extracts you read—no knowledge of the complete story is assumed.</p>
+
+    <div class="question-block">
+      <label class="q-label">1. Based on these samples, how would you describe the writing style?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('e_style', [
+        'Simple and direct',
+        'Descriptive',
+        'Poetic',
+        'Cinematic',
+        'Philosophical',
+        'Emotionally intimate',
+        'A mixture of styles',
+        'Other'
+      ])}
+      ${getVal('e_style', '') === 'Other' ? `<input type="text" class="other-input" data-action="text" data-key="e_style_other" placeholder="How would you describe it?" value="${esc(getVal('e_style_other', ''))}">` : ''}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">2. Overall, did the dialogue feel natural?<span class="req-dot">*</span></label>
+      ${renderLikert('e_dialogue', 'Very unnatural', 'Very natural')}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">3. Did the prose feel distinctive or fairly generic?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('e_distinct', [
+        'Clearly distinctive',
+        'Somewhat distinctive',
+        'In between / hard to tell',
+        'Somewhat generic',
+        'Very generic'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">4. Did you find any passage unnecessarily complicated or lengthy?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('e_complex', [
+        'No, none felt that way',
+        'A minor sentence or two felt dense',
+        'Yes, one passage felt unnecessarily lengthy or complicated',
+        'Yes, several passages did'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">5. Would you be interested in reading more work written in this style?<span class="req-dot">*</span></label>
+      ${renderLikert('e_more_style', 'Definitely not', 'Definitely yes')}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">6. What is the strongest quality you noticed?</label>
+      ${renderTextarea('e_strongest', 'Optional — a craft strength or element that worked for you.')}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">7. What is the weakest quality you noticed?</label>
+      ${renderTextarea('e_weakest', 'Optional — anything that felt uneven, awkward, or less effective.')}
+    </div>
+
+    ${renderNav(true, 'Continue to Reading Intention →')}
+  </section>`;
+}
+
+function renderSecF() {
+  return `<section class="panel">
+    <div class="eyebrow">Section F &middot; Reading Intention</div>
+    <h2>Enjoyment vs. actual intent</h2>
+    <p class="subtitle">Enjoying short extracts does not always mean wanting to commit to a full work. Please answer candidly.</p>
+
+    <div class="question-block">
+      <label class="q-label">1. After seeing the premise and selected extracts, how interested are you in reading the complete novelette?<span class="req-dot">*</span></label>
+      ${renderLikert('f_interest', 'Not at all interested', 'Very interested')}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">2. If the complete novelette were made available, would you genuinely spend time reading it?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('f_intent', [
+        'Yes, I would actively seek it out',
+        'Probably yes, if I had free time',
+        'Maybe — I am undecided',
+        'Probably not',
+        'No, I would not read it'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">3. What is the primary reason you would consider reading it?</label>
+      ${renderRadioGroup('f_reason', [
+        'Curiosity about the central story and promise',
+        'The characters and their relationships',
+        'The balance of humour and emotional weight',
+        'The writing voice and atmosphere',
+        'Supporting independent or emerging literature',
+        'I would not consider reading it'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">4. What might discourage you from reading it?</label>
+      ${renderRadioGroup('f_barrier', [
+        'Mature or emotionally heavy themes',
+        'Writing style or phrasing felt uneven',
+        'Humour or tone did not match my taste',
+        'Pacing felt too slow or reflective',
+        'Lack of time or preference for other genres',
+        'Nothing in particular'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">5. Would reading a longer sample chapter help you decide?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('f_sample_ch', [
+        'Yes, definitely',
+        'Possibly',
+        'No — I already know how I feel'
+      ])}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">6. Would you recommend that someone who enjoys this type of literature explore the work?<span class="req-dot">*</span></label>
+      ${renderRadioGroup('f_recommend', [
+        'Yes, I would recommend it',
+        'Maybe, depending on the person',
+        'No, I would not'
+      ])}
+    </div>
+
+    ${renderNav(true, 'Continue to Final Thoughts →')}
+  </section>`;
+}
+
+function renderSecG() {
+  return `<section class="panel">
+    <div class="eyebrow">Section G &middot; Final Thoughts</div>
+    <h2>Closing reflections</h2>
+    <p class="subtitle">Every question on this page is optional. Submit whenever you are ready.</p>
+
+    <div class="question-block">
+      <label class="q-label">1. What is your overall impression of the writing you have seen?</label>
+      ${renderTextarea('g_impression', 'Optional — one or two honest sentences.')}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">2. What would you like to see more of in a work like this?</label>
+      ${renderTextarea('g_more_of', 'Optional')}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">3. Is there anything that might make you avoid reading it?</label>
+      ${renderTextarea('g_avoid', 'Optional')}
+    </div>
+
+    <div class="question-block">
+      <label class="q-label">4. Would you like to receive information about future releases from The Midnight Quill?</label>
+      ${renderRadioGroup('g_updates', [
+        'Yes, I am interested in future TMQ releases',
+        'No, thank you'
+      ])}
+      ${getVal('g_updates', '') === 'Yes, I am interested in future TMQ releases' ? `
+        <div class="sep-email-box">
+          <p class="q-hint" style="margin:0 0 8px;color:var(--text-muted);">
+            <strong>Privacy separation:</strong> Entering an email address is completely optional and is saved in a separate list—never attached to your anonymous survey responses.
+          </p>
+          <input type="email" id="optEmailInput" placeholder="Optional email address" value="${esc(state.optEmail)}">
+        </div>
+      ` : ''}
+    </div>
+
+    ${renderNav(true, 'Submit Anonymous Response')}
+  </section>`;
+}
+
+function renderDone() {
+  return `<section class="panel" style="padding:36px 32px;text-align:center;">
+    <div class="eyebrow">Thank You</div>
+    <h2>Your response has been recorded</h2>
+    <div class="rule" style="margin:18px auto;"></div>
+    <p class="subtitle" style="margin:0 auto 20px;">
+      Thank you for spending time with <em>Long After the Bridge</em> and sharing an honest reaction with The Midnight Quill. Your anonymous entry has been assigned to <strong>Group ${esc(state.group)}</strong>.
+    </p>
+    <div class="notice-note" style="max-width:54ch;margin:0 auto 24px;text-align:left;">
+      ${state.syncStatus === 'sending'
+        ? '<strong>Saving response…</strong> Sending your anonymous entry to The Midnight Quill database.'
+        : state.syncStatus === 'synced'
+          ? '<strong>Recorded remotely:</strong> Your anonymous response has been saved to The Midnight Quill Google Sheet database.'
+          : state.syncStatus === 'offline'
+            ? '<strong>Saved locally (backup):</strong> The remote sheet could not be reached right now, so a copy was saved in this browser. You can also download the JSON copy below.'
+            : '<strong>Saved locally:</strong> No remote database URL is configured in this copy yet. Paste your deployed Google Apps Script <code>/exec</code> URL into <code>BACKEND_ENDPOINT_URL</code> to collect responses centrally.'}
+    </div>
+    <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+      <button type="button" class="btn btn-secondary" data-action="downloadLast">Download Response JSON</button>
+      <button type="button" class="btn btn-primary" data-action="restart">Take Survey Again</button>
+    </div>
+  </section>`;
+}
+
+function validateCurrentStep() {
+  const key = STEPS[state.stepIndex].key;
+  const req = (k) => {
+    const v = state.answers[k];
+    if (Array.isArray(v)) return v.length > 0;
+    return v !== undefined && v !== null && String(v).trim() !== '';
+  };
+
+  if (key === 'screening') {
+    if (!req('familiarity')) return 'Please select your familiarity level before continuing.';
+  } else if (key === 'secA') {
+    if (!req('a_freq') || !req('a_formats') || !req('a_genres') || !req('a_attract') || !req('a_style_pref')) {
+      return 'Please complete the required background questions marked with *.';
+    }
+  } else if (key === 'secB') {
+    if (!req('b_reaction') || !req('b_timeline') || !req('b_theme_fit')) {
+      return 'Please complete the required premise questions marked with *.';
+    }
+  } else if (key.startsWith('ext')) {
+    const idx = Number(key.replace('ext', ''));
+    const p = EXTRACTS[idx].id;
+    if (!req(p + '_q1') || !req(p + '_q2') || !req(p + '_q3') || !req(p + '_q4')) {
+      return 'Please answer the four rating questions for this extract before continuing.';
+    }
+  } else if (key === 'secD') {
+    if (!req('d_most_enjoyed') || !req('d_least_engaging') || !req('d_most_curious') || !req('d_appeal_aspect') || !req('d_shift')) {
+      return 'Please complete the five comparison questions marked with *.';
+    }
+  } else if (key === 'secE') {
+    if (!req('e_style') || !req('e_dialogue') || !req('e_distinct') || !req('e_complex') || !req('e_more_style')) {
+      return 'Please complete the required literary impression questions marked with *.';
+    }
+  } else if (key === 'secF') {
+    if (!req('f_interest') || !req('f_intent') || !req('f_sample_ch') || !req('f_recommend')) {
+      return 'Please complete the required reading-intention questions marked with *.';
+    }
+  }
+  return '';
+}
+
+function submitPrimaryResponse() {
+  const id = 'TMQ-' + Date.now().toString(36).toUpperCase() + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+  const completedAt = new Date().toISOString();
+  const durationSec = state.startedAt ? Math.round((Date.now() - state.startedAt) / 1000) : null;
+
+  const record = {
+    responseId: id,
+    group: state.group,
+    includedInPrimaryAnalysis: state.group === 'A' || state.group === 'B',
+    submittedAt: completedAt,
+    durationSeconds: durationSec,
+    answers: JSON.parse(JSON.stringify(state.answers))
+  };
+  storedResponses.push(record);
+
+  if (state.optEmail && state.optEmail.trim()) {
+    storedSubscribers.push({
+      savedAt: completedAt,
+      email: state.optEmail.trim()
+    });
+  }
+  persistStores();
+  state.lastSubmissionId = id;
+  state.syncStatus = BACKEND_ENDPOINT_URL ? 'sending' : 'unconfigured';
+  state.stepIndex = STEPS.length - 1;
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  if (BACKEND_ENDPOINT_URL) {
+    sendToBackend({ type: 'response', record }).then(result => {
+      state.syncStatus = result.status;
+      render();
+    });
+    if (state.optEmail && state.optEmail.trim()) {
+      sendToBackend({
+        type: 'subscriber',
+        savedAt: completedAt,
+        email: state.optEmail.trim()
+      });
+    }
+  }
+}
+
+function countBy(arr, fn) {
+  const m = {};
+  arr.forEach(item => {
+    const k = fn(item);
+    if (!k) return;
+    m[k] = (m[k] || 0) + 1;
+  });
+  return Object.entries(m).sort((a, b) => b[1] - a[1]);
+}
+
+function avg(nums) {
+  const valid = nums.filter(n => typeof n === 'number' && !isNaN(n) && n > 0);
+  if (!valid.length) return null;
+  return valid.reduce((a, b) => a + b, 0) / valid.length;
+}
+
+function renderResearcherView() {
+  const totalA = storedResponses.filter(r => r.group === 'A').length;
+  const totalB = storedResponses.filter(r => r.group === 'B').length;
+  const totalC = storedResponses.filter(r => r.group === 'C').length;
+
+  const activeSet = storedResponses.filter(r => {
+    if (state.researchFilter === 'AB') return r.group === 'A' || r.group === 'B';
+    return r.group === state.researchFilter;
+  });
+
+  const premInt = activeSet.filter(r =>
+    r.answers && (r.answers.b_reaction === 'Very interested' || r.answers.b_reaction === 'Somewhat interested')
+  ).length;
+  const premPct = activeSet.length ? Math.round((premInt / activeSet.length) * 100) : 0;
+
+  const avgIntent = avg(activeSet.map(r => Number(r.answers && r.answers.f_interest)));
+  const extAvgs = EXTRACTS.map(ext => {
+    const vals = activeSet.map(r => Number(r.answers && r.answers[ext.id + '_q1']));
+    const mean = avg(vals);
+    return { ext, mean };
+  });
+
+  const topEnjoyed = countBy(activeSet, r => r.answers && r.answers.d_most_enjoyed);
+  const topCurious = countBy(activeSet, r => r.answers && r.answers.d_most_curious);
+  const shifts = countBy(activeSet, r => r.answers && r.answers.d_shift);
+
+  return `<section class="panel">
+    <div class="eyebrow">Researcher Mode &middot; Local Session Data</div>
+    <h2>Audience-Interest Analytics</h2>
+    <p class="subtitle">Responses stored in this browser are separated strictly by exposure group. Group C (completed readers) is excluded from the primary Groups A &amp; B analysis.</p>
+    <div class="notice-note" style="margin:0 0 18px;">
+      <strong>Database connection:</strong> ${BACKEND_ENDPOINT_URL
+        ? 'Connected to remote Google Apps Script endpoint (plus local browser backup).'
+        : 'Not connected yet — add your deployed Google Apps Script <code>/exec</code> URL to <code>BACKEND_ENDPOINT_URL</code> in this HTML file to receive submissions centrally in Google Sheets.'}
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-box"><div class="num">${totalA}</div><div class="lbl">Group A · Unfamiliar</div></div>
+      <div class="stat-box"><div class="num">${totalB}</div><div class="lbl">Group B · Partial</div></div>
+      <div class="stat-box"><div class="num">${totalC}</div><div class="lbl">Group C · Completed</div></div>
+      <div class="stat-box"><div class="num">${storedSubscribers.length}</div><div class="lbl">Separate Opt-Ins</div></div>
+    </div>
+
+    <div class="pill-tabs">
+      <button type="button" class="pill-tab ${state.researchFilter === 'AB' ? 'active' : ''}" data-action="rfilter" data-val="AB">Primary (A + B)</button>
+      <button type="button" class="pill-tab ${state.researchFilter === 'A' ? 'active' : ''}" data-action="rfilter" data-val="A">Group A Only</button>
+      <button type="button" class="pill-tab ${state.researchFilter === 'B' ? 'active' : ''}" data-action="rfilter" data-val="B">Group B Only</button>
+      <button type="button" class="pill-tab ${state.researchFilter === 'C' ? 'active' : ''}" data-action="rfilter" data-val="C">Group C (Separate)</button>
+    </div>
+
+    ${activeSet.length === 0 ? `
+      <div class="notice-note" style="text-align:center;padding:28px 20px;">
+        <strong>No responses recorded for this filter yet.</strong><br>
+        Complete a test run in the survey or import exported JSON files to inspect aggregate metrics. No synthetic responses are pre-loaded.
+      </div>
+    ` : state.researchFilter === 'C' ? `
+      <h3>Separate Group C Notes</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Date</th><th>Note</th></tr></thead>
+          <tbody>
+            ${activeSet.map(r => `<tr>
+              <td>${esc(r.responseId)}</td>
+              <td>${esc(r.submittedAt.slice(0, 10))}</td>
+              <td>${esc((r.answers && r.answers.groupCNote) || '—')}</td>
+            </tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    ` : `
+      <div class="stat-grid">
+        <div class="stat-box"><div class="num">${activeSet.length}</div><div class="lbl">Filtered Sample (n)</div></div>
+        <div class="stat-box"><div class="num">${premPct}%</div><div class="lbl">Premise Interested</div></div>
+        <div class="stat-box"><div class="num">${avgIntent !== null ? avgIntent.toFixed(2) : '—'}</div><div class="lbl">Avg. Read Interest / 5</div></div>
+      </div>
+
+      <h3>Average Rating per Extract (1–5)</h3>
+      <div style="margin:12px 0 24px;">
+        ${extAvgs.map(item => `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span>${esc(item.ext.label)} — ${esc(item.ext.title)}</span>
+              <span><strong>${item.mean !== null ? item.mean.toFixed(2) : '—'}</strong> / 5</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${item.mean !== null ? Math.round((item.mean / 5) * 100) : 0}%;"></div></div>
+          </div>
+        `).join('')}
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th>Top Selections</th></tr></thead>
+          <tbody>
+            <tr>
+              <td><strong>Most Enjoyed Extract</strong></td>
+              <td>${topEnjoyed.map(([k, v]) => `${esc(k)} (${v})`).join('<br>') || '—'}</td>
+            </tr>
+            <tr>
+              <td><strong>Most Curious Extract</strong></td>
+              <td>${topCurious.map(([k, v]) => `${esc(k)} (${v})`).join('<br>') || '—'}</td>
+            </tr>
+            <tr>
+              <td><strong>Interest Shift vs. Premise</strong></td>
+              <td>${shifts.map(([k, v]) => `${esc(k)} (${v})`).join('<br>') || '—'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `}
+
+    <div class="nav-bar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="exportJSON">Export JSON</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="exportCSV">Export CSV</button>
+        <label class="btn btn-secondary btn-sm" style="display:inline-flex;align-items:center;">
+          Import JSON
+          <input type="file" id="importJsonInput" accept="application/json" style="display:none;">
+        </label>
+        <button type="button" class="btn btn-secondary btn-sm" data-action="askClear" style="color:#e69b93;border-color:rgba(217,124,114,0.35);">Clear Data</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" data-action="exitResearcher">Return to Survey</button>
+    </div>
+
+    <div class="inline-confirm" id="clearConfirmBox">
+      <span>Remove all locally saved survey responses and separate email opt-ins?</span>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="btn btn-secondary btn-sm" data-action="cancelClear">Cancel</button>
+        <button type="button" class="btn btn-primary btn-sm" style="background:var(--danger);color:#fff;" data-action="confirmClear">Yes, Clear</button>
+      </div>
+    </div>
+  </section>`;
+}
+
+function downloadFile(filename, content, mime) {
+  const blob = new Blob([content], { type: mime });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 500);
+}
+
+function toCSV(rows) {
+  const flat = rows.map(r => {
+    const out = {
+      responseId: r.responseId,
+      group: r.group,
+      includedInPrimaryAnalysis: r.includedInPrimaryAnalysis,
+      submittedAt: r.submittedAt,
+      durationSeconds: r.durationSeconds
+    };
+    const a = r.answers || {};
+    Object.keys(a).forEach(k => {
+      out[k] = Array.isArray(a[k]) ? a[k].join('; ') : a[k];
+    });
+    return out;
+  });
+  const cols = Array.from(new Set(flat.flatMap(Object.keys)));
+  const csvEsc = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+  return [cols.map(csvEsc).join(',')]
+    .concat(flat.map(obj => cols.map(c => csvEsc(obj[c])).join(',')))
+    .join('\n');
+}
+
+function bindEvents() {
+  const app = document.getElementById('app');
+
+  app.querySelectorAll('[data-action="radio"]').forEach(el => {
+    el.addEventListener('change', (e) => {
+      setAnswer(e.target.dataset.key, e.target.value);
+      render();
+    });
+  });
+
+  app.querySelectorAll('[data-action="check"]').forEach(el => {
+    el.addEventListener('change', (e) => {
+      const max = Number(e.target.dataset.max || 0);
+      toggleMulti(e.target.dataset.key, e.target.value, max);
+    });
+  });
+
+  app.querySelectorAll('[data-action="likert"]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      const btn = e.currentTarget;
+      setAnswer(btn.dataset.key, Number(btn.dataset.val));
+      render();
+    });
+  });
+
+  app.querySelectorAll('[data-action="text"]').forEach(el => {
+    el.addEventListener('input', (e) => {
+      setAnswer(e.target.dataset.key, e.target.value);
+    });
+  });
+
+  const optEmail = document.getElementById('optEmailInput');
+  if (optEmail) {
+    optEmail.addEventListener('input', (e) => { state.optEmail = e.target.value; });
+  }
+
+  const groupCNote = document.getElementById('groupCNoteInput');
+  if (groupCNote) {
+    groupCNote.addEventListener('input', (e) => { state.groupCNote = e.target.value; });
+  }
+
+  const startBtn = app.querySelector('[data-action="start"]');
+  if (startBtn) {
+    startBtn.addEventListener('click', () => {
+      state.startedAt = Date.now();
+      state.stepIndex = 1;
+      state.error = '';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  const backBtn = app.querySelector('[data-action="back"]');
+  if (backBtn) {
+    backBtn.addEventListener('click', () => {
+      state.error = '';
+      if (state.stepIndex > 0) state.stepIndex--;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  const nextBtn = app.querySelector('[data-action="next"]');
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const err = validateCurrentStep();
+      if (err) {
+        state.error = err;
+        render();
+        const banner = document.getElementById('errorBanner');
+        if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const key = STEPS[state.stepIndex].key;
+      if (key === 'screening') {
+        state.group = classifyGroup(state.answers.familiarity);
+        if (state.group === 'C') {
+          state.mode = 'groupC';
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+      }
+      if (key === 'secG') {
+        submitPrimaryResponse();
+        return;
+      }
+      state.stepIndex++;
+      state.error = '';
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  const backFromC = app.querySelector('[data-action="backFromC"]');
+  if (backFromC) {
+    backFromC.addEventListener('click', () => {
+      state.mode = 'survey';
+      state.stepIndex = 1;
+      render();
+    });
+  }
+
+  const submitC = app.querySelector('[data-action="submitGroupC"]');
+  if (submitC) {
+    submitC.addEventListener('click', () => {
+      const id = 'TMQ-C-' + Date.now().toString(36).toUpperCase();
+      storedResponses.push({
+        responseId: id,
+        group: 'C',
+        includedInPrimaryAnalysis: false,
+        submittedAt: new Date().toISOString(),
+        durationSeconds: state.startedAt ? Math.round((Date.now() - state.startedAt) / 1000) : null,
+        answers: {
+          familiarity: state.answers.familiarity,
+          groupCNote: state.groupCNote
+        }
+      });
+      const cRecord = storedResponses[storedResponses.length - 1];
+      persistStores();
+      state.lastSubmissionId = id;
+      state.syncStatus = BACKEND_ENDPOINT_URL ? 'sending' : 'unconfigured';
+      state.mode = 'survey';
+      state.stepIndex = STEPS.length - 1;
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (BACKEND_ENDPOINT_URL) {
+        sendToBackend({ type: 'response', record: cRecord }).then(result => {
+          state.syncStatus = result.status;
+          render();
+        });
+      }
+    });
+  }
+
+  const restartBtn = app.querySelector('[data-action="restart"]');
+  if (restartBtn) restartBtn.addEventListener('click', resetSurvey);
+
+  const dlLast = app.querySelector('[data-action="downloadLast"]');
+  if (dlLast) {
+    dlLast.addEventListener('click', () => {
+      const found = storedResponses.find(r => r.responseId === state.lastSubmissionId) || storedResponses[storedResponses.length - 1];
+      if (!found) { showToast('No response found to download.'); return; }
+      downloadFile(found.responseId + '.json', JSON.stringify(found, null, 2), 'application/json');
+      showToast('Response JSON downloaded.');
+    });
+  }
+
+  // Researcher actions
+  app.querySelectorAll('[data-action="rfilter"]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      state.researchFilter = e.currentTarget.dataset.val;
+      render();
+    });
+  });
+
+  const expJSON = app.querySelector('[data-action="exportJSON"]');
+  if (expJSON) {
+    expJSON.addEventListener('click', () => {
+      const payload = {
+        study: 'The Reader’s Compass — Long After the Bridge',
+        exportedAt: new Date().toISOString(),
+        responses: storedResponses,
+        separateOptIns: storedSubscribers
+      };
+      downloadFile('tmq_latb_responses.json', JSON.stringify(payload, null, 2), 'application/json');
+      showToast('Exported JSON dataset.');
+    });
+  }
+
+  const expCSV = app.querySelector('[data-action="exportCSV"]');
+  if (expCSV) {
+    expCSV.addEventListener('click', () => {
+      if (!storedResponses.length) { showToast('No responses to export yet.'); return; }
+      downloadFile('tmq_latb_responses.csv', toCSV(storedResponses), 'text/csv;charset=utf-8');
+      showToast('Exported CSV dataset.');
+    });
+  }
+
+  const impInput = document.getElementById('importJsonInput');
+  if (impInput) {
+    impInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          const incoming = Array.isArray(data) ? data : (Array.isArray(data.responses) ? data.responses : [data]);
+          let added = 0;
+          const existingIds = new Set(storedResponses.map(r => r.responseId));
+          incoming.forEach(item => {
+            if (item && item.responseId && !existingIds.has(item.responseId)) {
+              storedResponses.push(item);
+              existingIds.add(item.responseId);
+              added++;
+            }
+          });
+          persistStores();
+          showToast('Imported ' + added + ' new response(s).');
+          render();
+        } catch (err) {
+          showToast('Could not parse JSON file.');
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+
+  const askClear = app.querySelector('[data-action="askClear"]');
+  const clearBox = document.getElementById('clearConfirmBox');
+  if (askClear && clearBox) {
+    askClear.addEventListener('click', () => clearBox.classList.add('show'));
+  }
+  const cancelClear = app.querySelector('[data-action="cancelClear"]');
+  if (cancelClear && clearBox) {
+    cancelClear.addEventListener('click', () => clearBox.classList.remove('show'));
+  }
+  const confirmClear = app.querySelector('[data-action="confirmClear"]');
+  if (confirmClear) {
+    confirmClear.addEventListener('click', () => {
+      storedResponses = [];
+      storedSubscribers = [];
+      persistStores();
+      showToast('Local data cleared.');
+      render();
+    });
+  }
+
+  const exitRes = app.querySelector('[data-action="exitResearcher"]');
+  if (exitRes) {
+    exitRes.addEventListener('click', () => {
+      state.mode = 'survey';
+      render();
+    });
+  }
+}
+
+document.getElementById('toggleResearcherBtn').addEventListener('click', () => {
+  state.mode = state.mode === 'researcher' ? 'survey' : 'researcher';
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+render();
+</script>
+</body>
+</html>
