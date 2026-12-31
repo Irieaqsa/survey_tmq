@@ -709,14 +709,17 @@ async function sendToBackend(payload) {
     return { status: 'unconfigured' };
   }
   try {
-    const res = await fetch(BACKEND_ENDPOINT_URL, {
+    // Google Apps Script redirects POST responses through script.googleusercontent.com,
+    // which causes browsers to block reading the response body in standard CORS mode
+    // even when the row was saved. Sending once with mode: 'no-cors' avoids false
+    // CORS errors and prevents duplicate rows.
+    await fetch(BACKEND_ENDPOINT_URL, {
       method: 'POST',
+      mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
     });
-    if (!res.ok) return { status: 'offline' };
-    const data = await res.json().catch(() => ({ ok: true }));
-    return data && data.ok === false ? { status: 'offline' } : { status: 'synced' };
+    return { status: 'synced' };
   } catch (err) {
     return { status: 'offline' };
   }
@@ -1577,7 +1580,7 @@ function renderDone() {
       ${state.syncStatus === 'sending'
         ? '<strong>Saving response…</strong> Sending your anonymous entry to The Midnight Quill database.'
         : state.syncStatus === 'synced'
-          ? '<strong>Recorded remotely:</strong> Your anonymous response has been saved to The Midnight Quill Google Sheet database.'
+          ? '<strong>Submitted:</strong> Your anonymous response has been sent to The Midnight Quill database (a backup copy is also stored in this browser).'
           : state.syncStatus === 'offline'
             ? '<strong>Saved locally (backup):</strong> The remote sheet could not be reached right now, so a copy was saved in this browser. You can also download the JSON copy below.'
             : '<strong>Saved locally:</strong> No remote database URL is configured in this copy yet. Paste your deployed Google Apps Script <code>/exec</code> URL into <code>BACKEND_ENDPOINT_URL</code> to collect responses centrally.'}
