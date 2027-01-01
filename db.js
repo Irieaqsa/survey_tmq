@@ -30,11 +30,12 @@ function normalizeResponseRow(row) {
   } else if (row.answers_json && typeof row.answers_json === 'object') {
     answers = row.answers_json;
   }
+  const toIso = (val) => val instanceof Date ? val.toISOString() : String(val);
   return {
     responseId: row.response_id,
     group: row.exposure_group,
     includedInPrimaryAnalysis: Boolean(row.included_in_primary),
-    submittedAt: row.submitted_at,
+    submittedAt: toIso(row.submitted_at),
     durationSeconds: row.duration_seconds === null || row.duration_seconds === undefined
       ? null
       : Number(row.duration_seconds),
@@ -232,19 +233,38 @@ async function createPostgresDatabase(connectionString) {
       response_id TEXT PRIMARY KEY,
       exposure_group TEXT NOT NULL CHECK (exposure_group IN ('A', 'B', 'C')),
       included_in_primary BOOLEAN NOT NULL,
-      submitted_at TEXT NOT NULL,
-      duration_seconds INTEGER,
+      submitted_at TIMESTAMPTZ NOT NULL,
+      duration_seconds INTEGER CHECK (duration_seconds IS NULL OR duration_seconds >= 0),
       answers_json JSONB NOT NULL
     );
 
     CREATE INDEX IF NOT EXISTS idx_responses_group ON responses (exposure_group);
     CREATE INDEX IF NOT EXISTS idx_responses_submitted_at ON responses (submitted_at DESC);
 
+    -- Strictly isolated optional release-update opt-ins (no link to responses)
     CREATE TABLE IF NOT EXISTS subscribers (
-      id SERIAL PRIMARY KEY,
+      id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
       email TEXT NOT NULL UNIQUE,
-      saved_at TEXT NOT NULL
+      saved_at TIMESTAMPTZ NOT NULL
     );
+
+    -- Defense-in-depth for Supabase / PostgREST: enable RLS with no public policies
+    -- and revoke direct API role access (only server connection reads/writes these).
+    ALTER TABLE responses ENABLE ROW LEVEL SECURITY;
+    ALTER TABLE subscribers ENABLE ROW LEVEL SECURITY;
+
+    DO $$
+    BEGIN
+      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'anon') THEN
+        REVOKE ALL ON TABLE responses FROM anon;
+        REVOKE ALL ON TABLE subscribers FROM anon;
+      END IF;
+      IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'authenticated') THEN
+        REVOKE ALL ON TABLE responses FROM authenticated;
+        REVOKE ALL ON TABLE subscribers FROM authenticated;
+      END IF;
+    END
+    $$;
   `);
 
   return {
@@ -340,7 +360,7 @@ async function createPostgresDatabase(connectionString) {
       return res.rows.map(r => ({
         id: r.id,
         email: r.email,
-        savedAt: r.saved_at
+        savedAt: r.saved_at instanceof Date ? r.saved_at.toISOString() : String(r.saved_at)
       }));
     },
 
