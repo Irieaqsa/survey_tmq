@@ -334,8 +334,8 @@ function render() {
 function renderWelcome() {
   const hasDraft = Object.keys(state.answers).length > 0 && state.startedAt;
   return `<section class="panel panel-hero">
-    <div class="eyebrow">A Public Literary Response Study &middot; ${esc(STUDY_META.organisation)}</div>
-    <h1>${esc(STUDY_META.studyTitle)}</h1>
+    <div class="landing-pill"><span class="landing-pill-dot" aria-hidden="true"></span><span>A Public Literary Response Study &middot; ${esc(STUDY_META.organisation)}</span></div>
+    <h1 class="hero-title-gradient">${esc(STUDY_META.studyTitle)}</h1>
     <p class="subtitle">An independent audience-interest and reading-response study exploring selected writing from <em>${esc(STUDY_META.workTitle)}</em>, a literary novelette by ${esc(STUDY_META.author)}.</p>
     <p style="color:var(--text-muted);font-size:0.96rem;">
       You will read a brief, spoiler-free premise followed by five short extracts directly from the manuscript—spanning the opening, dialogue, humour, understated friendship, and reflective prose. Honest, critical, neutral, and appreciative responses are equally valuable.
